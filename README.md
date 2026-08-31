@@ -2,9 +2,17 @@
 
 An end-to-end sales analytics portfolio project combining Python, SQL, Excel, and Power BI. The project cleans and validates transactional data, explores business performance, and presents the results through an interactive four-page dashboard.
 
+[![Portfolio](https://img.shields.io/badge/Portfolio-View%20case%20study-2563eb?style=flat-square)](https://omarrez2.github.io/projects/sales-intelligence-hub/) ![Power BI](https://img.shields.io/badge/Power%20BI-DAX-f2c811?style=flat-square&logo=powerbi&logoColor=111827) ![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL-cc2927?style=flat-square&logo=microsoftsqlserver&logoColor=white) ![Python](https://img.shields.io/badge/Python-Analytics-3776ab?style=flat-square&logo=python&logoColor=white)
+
+**Full portfolio case study:** [omarrez2.github.io/projects/sales-intelligence-hub](https://omarrez2.github.io/projects/sales-intelligence-hub/)
+
 ![Sales Intelligence Hub](Screenshots/01-Landing.png)
 
 > These screenshots were captured from the completed Power BI report. Open the `.pbix` file to explore the interactive filters and navigation.
+
+## Decision focus
+
+Show leadership where profitable growth is coming from and which markets, categories, and customers deserve attention next.
 
 ## Business questions
 
@@ -33,6 +41,12 @@ Additional findings:
 - Technology is the top category with $462.9K in sales.
 - The Consumer segment contributes $591.6K in sales.
 - California is the highest-performing state with $200.6K in sales.
+
+## Recommended actions
+
+- Track sales and margin together, especially in the leading West region and Technology category.
+- Use state-level performance exceptions to investigate underperforming markets early.
+- Monitor fulfilment time by region and product group to protect the customer experience.
 
 ## Dashboard pages
 
