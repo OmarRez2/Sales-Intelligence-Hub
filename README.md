@@ -1,6 +1,13 @@
 # Sales Intelligence Hub
 
-The South is the smallest region by sales but keeps the best profit margin: 38.5%, against 35.17% overall.
+<p>
+  <picture>
+    <source media="(max-width: 1011px)" srcset="assets/finding-phone.svg">
+    <img src="assets/finding.svg" width="100%" alt="Sales Hub: the South, the smallest region, keeps the best margin, 38.5%. West $341K at 34.5%, Central $308K at 33.8%, East $286K at 35.3%, South $181K at 38.5%.">
+  </picture>
+</p>
+
+Across all regions the margin is 35.17%. The West sells the most, at 34.5%.
 
 [Case study](https://omarrez2.github.io/projects/sales-intelligence-hub/) · [Power BI report](Sales_Intelligence_Dashboard.pbix) · [SQL queries](Sales%20Analysis.sql) · [Notebook](Sales.ipynb)
 
