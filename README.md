@@ -1,112 +1,90 @@
 # Sales Intelligence Hub
 
-An end-to-end sales analytics portfolio project combining Python, SQL, Excel, and Power BI. The project cleans and validates transactional data, explores business performance, and presents the results through an interactive four-page dashboard.
+The South is the smallest region by sales but keeps the best profit margin: 38.5%, against 35.17% overall.
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-View%20case%20study-2563eb?style=flat-square)](https://omarrez2.github.io/projects/sales-intelligence-hub/) ![Power BI](https://img.shields.io/badge/Power%20BI-DAX-f2c811?style=flat-square&logo=powerbi&logoColor=111827) ![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL-cc2927?style=flat-square&logo=microsoftsqlserver&logoColor=white) ![Python](https://img.shields.io/badge/Python-Analytics-3776ab?style=flat-square&logo=python&logoColor=white)
+[Case study](https://omarrez2.github.io/projects/sales-intelligence-hub/) · [Power BI report](Sales_Intelligence_Dashboard.pbix) · [SQL queries](Sales%20Analysis.sql) · [Notebook](Sales.ipynb)
 
-**Full portfolio case study:** [omarrez2.github.io/projects/sales-intelligence-hub](https://omarrez2.github.io/projects/sales-intelligence-hub/)
+![Executive Overview page showing total sales, net profit, margin and shipping days, a quarterly sales and profit trend, and sales by region, category and client segment](Screenshots/02-Executive-Overview.png)
 
-![Sales Intelligence Hub](Screenshots/01-Landing.png)
+## The question
 
-> These screenshots were captured from the completed Power BI report. Open the `.pbix` file to explore the interactive filters and navigation.
+Where does profitable growth come from, and which regions, categories and customers deserve attention next? The data is a public dataset of orders from January 2014 to December 2017.
 
-## Decision focus
-
-Show leadership where profitable growth is coming from and which markets, categories, and customers deserve attention next.
-
-## Business questions
-
-- How are sales and profit changing over time?
-- Which regions, states, categories, and products drive performance?
-- Which customer segments contribute the most revenue?
-- How efficiently are orders fulfilled across shipping modes?
-- Where should management focus to improve growth and profitability?
-
-## Key results
+## What I found
 
 | KPI | Result |
 |---|---:|
 | Total sales | $1,116,515.01 |
 | Net profit | $392,651.11 |
-| Profit margin | 35.17% |
 | Orders | 488 |
 | Customers | 366 |
-| Units sold | 3,831 |
 | States covered | 40 |
-| Average shipping duration | 4.01 days |
+| Average shipping time per order | 4.01 days |
 
-Additional findings:
+- Ranking regions by sales and by margin gives different answers. The West sells the most ($341.2K) at a 34.5% margin.
+- Technology leads the categories on both sales ($462.9K) and margin (36.9%).
+- California alone brings in $200.6K, more than the whole South.
+- Sales were lower in 2017 ($251.2K) than in 2014 ($323.2K), although orders rose from 100 to 151. Margin improved every year.
 
-- The West is the leading region with $341.2K in sales.
-- Technology is the top category with $462.9K in sales.
-- The Consumer segment contributes $591.6K in sales.
-- California is the highest-performing state with $200.6K in sales.
+My advice from these results, not tested in any business: show margin beside sales in every regional view, find out what keeps margin high in the South before setting targets there, and watch the dependence on California.
 
-## Recommended actions
+## What I built
 
-- Track sales and margin together, especially in the leading West region and Technology category.
-- Use state-level performance exceptions to investigate underperforming markets early.
-- Monitor fulfilment time by region and product group to protect the customer experience.
+- A Python notebook that cleans and explores the raw orders with Pandas, NumPy, Matplotlib and Seaborn.
+- SQL Server queries and KPI views.
+- A six-sheet Excel summary.
+- A four-page Power BI report with DAX measures, slicers and page navigation: Landing Page, Executive Overview, Product & Customer, and Regional & Operations.
 
-## Dashboard pages
+![Product and Customer page showing sales by category, sub-category and client segment, and the top customers](Screenshots/03-Product-Customer.png)
 
-### Executive overview
+![Regional and Operations page showing orders and units over time, order volume by region and segment, and shipping time by ship mode and state](Screenshots/04-Regional-Operations.png)
 
-![Executive Overview](Screenshots/02-Executive-Overview.png)
+## How the numbers were checked
 
-### Product and customer analysis
+- The raw sheet has 1,014 rows. Removing one blank row and seven exact duplicates leaves 1,006.
+- Cleaning also fills 25 missing values and corrects 26 rows where the year disagreed with the order date.
+- Rerunning the notebook's code reproduces every column of `Clean Sales data.xlsx`.
+- The column mapping in `Sales Setup.sql` was tested with the workbook's 1,006 rows and matched my original table on all 27 loaded columns.
+- Every query in `Sales Analysis.sql` ran in a test database, and the totals match the figures above.
 
-![Product and Customer Analysis](Screenshots/03-Product-Customer.png)
+## What the data cannot show
 
-### Regional and operations analysis
+- Discount is zero in every row, so the effect of discounting cannot be studied.
+- Net profit is sales minus purchasing cost. It does not include shipping, staff or overheads.
+- `Sales Price` times `Quantity` does not always equal `Total Sales Amount`. I use the total.
+- It does not explain why the South has a higher margin.
 
-![Regional and Operations Analysis](Screenshots/04-Regional-Operations.png)
+## How to run it
 
-## Tools and techniques
-
-- **Power BI:** interactive dashboard, KPI cards, slicers, navigation, drill-through, DAX, and data modeling
-- **Python:** data cleaning, validation, exploratory data analysis, and visualization with Pandas, NumPy, Matplotlib, and Seaborn
-- **SQL Server:** analytical queries, aggregations, CTE-ready reporting workflow, and KPI views
-- **Excel:** raw and cleaned datasets plus an exported analysis report
-
-## Repository contents
-
-| Path | Description |
-|---|---|
-| `Sales.ipynb` | Complete Python cleaning and exploratory analysis notebook |
-| `Sales Analysis.sql` | KPI view queries for the final reporting model |
-| `Sales_Intelligence_Dashboard.pbix` | Interactive Power BI dashboard |
-| `Sales_Data.xlsx` | Raw source dataset |
-| `Clean Sales data.xlsx` | Cleaned and validated dataset |
-| `Sales_Analysis_Report.xlsx` | Excel analysis output |
-| `Screenshots/` | Screenshots captured from the completed Power BI report |
-
-## Run the notebook
-
-1. Clone the repository.
-2. Create and activate a Python environment.
-3. Install the dependencies:
+**Notebook.** It reads `Sales_Data.xlsx` from the repository root.
 
 ```bash
 pip install -r requirements.txt
+jupyter notebook Sales.ipynb
 ```
 
-4. Start Jupyter and open `Sales.ipynb`:
+**SQL.** You need SQL Server 2016 SP1 or later.
 
-```bash
-jupyter notebook
-```
+1. Run `Sales Setup.sql`. It creates the `SalesIntelligence` database if it is missing, then the `dbo.SalesData` table and four views. It drops nothing.
+2. Load `Clean Sales data.xlsx` using the import steps and column mapping at the top of that file.
+3. Run `Sales Analysis.sql`.
 
-The notebook expects `Sales_Data.xlsx` and `Clean Sales data.xlsx` in the repository root.
+**Report.** Open `Sales_Intelligence_Dashboard.pbix` in Power BI Desktop.
 
-## SQL setup
+## Files
 
-The SQL scripts target Microsoft SQL Server and use a database named `SalesIntelligence`. Import the cleaned workbook into a table named `dbo.SalesData`, then run the queries in SQL Server Management Studio or the MSSQL extension for VS Code.
+| File | What it is |
+|---|---|
+| [`Sales_Data.xlsx`](Sales_Data.xlsx) | Raw orders and a customer list |
+| [`Clean Sales data.xlsx`](Clean%20Sales%20data.xlsx) | Cleaned orders, 1,006 rows |
+| [`Sales.ipynb`](Sales.ipynb) | Cleaning and exploration |
+| [`requirements.txt`](requirements.txt) | Python packages |
+| [`Sales Setup.sql`](Sales%20Setup.sql) | Table, views and load steps |
+| [`Sales Analysis.sql`](Sales%20Analysis.sql) | KPI and ranking queries |
+| [`Sales_Analysis_Report.xlsx`](Sales_Analysis_Report.xlsx) | Excel summary |
+| [`Sales_Intelligence_Dashboard.pbix`](Sales_Intelligence_Dashboard.pbix) | Power BI report |
+| [`Screenshots/`](Screenshots/) | Images of the four report pages |
 
-## Author
+---
 
-**Omar Rezk**
-
-- [GitHub](https://github.com/OmarRez2)
-- [LinkedIn](https://www.linkedin.com/in/omar-rezk-70868b211/)
-- [Kaggle](https://www.kaggle.com/omarrezk)
+Built by [Omar Rezk](https://omarrez2.github.io) · [LinkedIn](https://www.linkedin.com/in/omar-rezk-70868b211/) · [More projects](https://omarrez2.github.io/projects/)
